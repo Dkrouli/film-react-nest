@@ -1,6 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { OrderController } from './order.controller';
 import { OrderService } from './order.service';
+import { CreateOrderDto } from './dto/order.dto';
 
 describe('OrderController', () => {
   let controller: OrderController;
@@ -23,8 +24,14 @@ describe('OrderController', () => {
   });
 
   it('должен передать DTO в service.createOrder и вернуть результат', async () => {
-    const dto = { filmId: '123', seats: ['A1', 'A2'] } as any;
-    const expectedResponse = { id: 'ord-1', status: 'confirmed' } as any;
+    const dto: CreateOrderDto = {
+      customerName: 'Ivan Ivanov',
+      ticketsCount: 2,
+      filmId: '123',
+      sessionId: 'sess-1',
+      seats: ['A1', 'A2']
+    };
+    const expectedResponse = { id: 'ord-1', status: 'confirmed' };
 
     mockService.createOrder.mockResolvedValue(expectedResponse);
 

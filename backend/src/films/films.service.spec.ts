@@ -2,6 +2,8 @@ import { Test } from '@nestjs/testing';
 import { FilmsService } from './films.service';
 import { AppRepository } from '@/repository/app.repository';
 import { NotFoundException } from '@nestjs/common';
+import { Film } from '@/entity/film';
+import { Schedule } from '@/entity/schedule.entity';
 
 describe('FilmsService', () => {
   let service: FilmsService;
@@ -27,7 +29,20 @@ describe('FilmsService', () => {
   });
 
   it('должен вызывать repo.findAll() при вызове findAll()', async () => {
-    const expected = [{ id: '1', title: 'Matrix' } as any];
+    const expected: Film[] = [
+      {
+        id: '1',
+        title: 'Matrix',
+        rating: 5,
+        director: 'Lana Wachowski',
+        tags: [],
+        image: '',
+        cover: '',
+        about: '',
+        description: '',
+        schedule: []
+      }
+    ];
     mockRepo.findAll.mockResolvedValue(expected);
 
     const result = await service.findAll();
@@ -37,7 +52,18 @@ describe('FilmsService', () => {
   });
 
   it('должен выбрасывать NotFoundException, если фильм не найден при вызове save()', async () => {
-    const nonExistingFilm = { id: '999', schedule: [] } as any;
+    const nonExistingFilm: Film = {
+      id: '999',
+      title: 'Unknown',
+      rating: 0,
+      director: '',
+      tags: [],
+      image: '',
+      cover: '',
+      about: '',
+      description: '',
+      schedule: []
+    };
     mockRepo.findOne.mockResolvedValue(null);
 
     await expect(service.save(nonExistingFilm)).rejects.toThrow(
@@ -47,19 +73,57 @@ describe('FilmsService', () => {
   });
 
   it('должен обновлять фильм при успешном сохранении', async () => {
-    const existingFilm = { id: '1', schedule: [] } as any;
-    const updatedFilm = { id: '1', schedule: ['10:00'] } as any;
+  const mockFilm: Film = {
+    id: '1',
+    title: 'Existing Film',
+    rating: 7,
+    director: 'Director',
+    tags: [],
+    image: '',
+    cover: '',
+    about: '',
+    description: '',
+    schedule: []
+  };
 
-    mockRepo.findOne.mockResolvedValue(existingFilm);
-    mockRepo.update.mockResolvedValue({ ...existingFilm, schedule: ['10:00'] });
+  const mockSchedule: Schedule = {
+    id: 'sch-1',
+    daytime: '10:00',
+    hall: 1,
+    rows: 10,
+    seats: 15,
+    price: 0,
+    taken: [],
+    film: mockFilm
+  };
 
-    const result = await service.save(updatedFilm);
+  const existingFilm: Film = {
+    id: '1',
+    ...mockFilm
+  };
 
-    expect(mockRepo.findOne).toHaveBeenCalledWith('1');
-    expect(mockRepo.update).toHaveBeenCalledWith(
-      '1',
-      expect.objectContaining({ schedule: ['10:00'] }),
-    );
-    expect(result.schedule).toEqual(['10:00']);
-  });
+  const updatedFilm: Film = {
+    ...existingFilm,
+    schedule: [mockSchedule]
+  };
+
+  mockRepo.findOne.mockResolvedValue(existingFilm);
+  mockRepo.update.mockResolvedValue({ ...existingFilm, schedule: [mockSchedule] });
+
+  const result = await service.save(updatedFilm);
+
+  expect(mockRepo.findOne).toHaveBeenCalledWith('1');
+  expect(mockRepo.update).toHaveBeenCalledWith(
+    '1',
+    expect.objectContaining({
+      schedule: expect.arrayContaining([
+        expect.objectContaining({
+          id: 'sch-1',
+          daytime: '10:00'
+        })
+      ])
+    })
+  );
+  expect(result.schedule).toEqual([mockSchedule]);
+});
 });

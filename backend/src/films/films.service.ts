@@ -1,49 +1,59 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateFilmDto } from './dto/films.dto';
 import { Film } from '@/entity/film';
-import { AppRepository } from '@/repository/app.repository';
+import { Repository } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Schedule } from '@/entity/schedule.entity';
 
 @Injectable()
 export class FilmsService {
-  constructor(private readonly repo: AppRepository) {}
+  constructor(
+    @InjectRepository(Film) private readonly repo: Repository<Film>
+  ) {}
 
   async create(dto: CreateFilmDto) {
-    return this.repo.create(dto);
+    const film = this.repo.create(dto);
+    return this.repo.save(film);
   }
 
   async findAll(): Promise<Film[]> {
-    return this.repo.findAll();
+    return this.repo.find();
   }
 
   async findById(id: string): Promise<Film | null> {
-    const film = await this.repo.findOne(id);
-    if (!film) {
-    }
-    return film;
+    return this.repo.findOne({
+      where: { id },
+      relations: ['schedule']
+    });
   }
 
   async save(film: Film): Promise<Film> {
     console.log('Попытка сохранить фильм с id:', film.id);
 
-    const existingFilm = await this.repo.findOne(film.id);
+    const existingFilm = await this.repo.findOne({ where: { id: film.id } });
 
     if (!existingFilm) {
-      throw new NotFoundException(
-        `Фильм с ID ${film.id} не найден для обновления`,
-      );
+      throw new NotFoundException(`Фильм с ID ${film.id} не найден для обновления`);
     }
 
     Object.assign(existingFilm, {
-      schedule: film.schedule,
+      title: film.title,
+      rating: film.rating,
+      director: film.director,
+      tags: film.tags,
+      image: film.image,
+      cover: film.cover,
+      about: film.about,
+      description: film.description,
+      schedule: film.schedule
     });
 
-    return this.repo.update(film.id, existingFilm);
+    return this.repo.save(existingFilm);
   }
 
-  async findSchedule(id: string) {
+  async findSchedule(id: string): Promise<Schedule[] | null> {
     const film = await this.findById(id);
     if (!film) return null;
-
-    return { schedule: film.schedule };
-  }
+    return film.schedule; 
+  } 
 }

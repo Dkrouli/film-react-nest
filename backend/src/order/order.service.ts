@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { CreateOrderDto } from './dto/order.dto';
 import { FilmsService } from '@/films/films.service';
+import { Schedule } from '@/entity/schedule.entity';
 
 @Injectable()
 export class OrderService {
@@ -16,7 +17,7 @@ export class OrderService {
       return { status: 'error', message: 'Фильм не найден' };
     }
 
-    const session = film.schedule.find((s: any) => s.id === dto.sessionId);
+    const session = film.schedule.find((s: Schedule) => s.id === dto.sessionId);
     if (!session) {
       return { status: 'error', message: 'Сеанс не найден' };
     }

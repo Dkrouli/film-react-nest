@@ -1,31 +1,33 @@
 import { LoggerService, Injectable } from '@nestjs/common';
 
+type LogValue = string | number | boolean | null | undefined | object | Error;
+
 @Injectable()
 export class TskvLogger implements LoggerService {
-  private formatMessage(level: string, message: any, ...optionalParams: any[]) {
+  private formatMessage(level: string, message: LogValue, ...optionalParams: LogValue[]) {
     const params = optionalParams
       .map((param, index) => `param${index}=${param}`)
       .join('\t');
     return `level=${level}\tmessage=${message}\t${params}`;
   }
 
-  log(message: any, ...optionalParams: any[]) {
+  log(message: LogValue, ...optionalParams: LogValue[]) {
     console.log(this.formatMessage('log', message, ...optionalParams));
   }
 
-  error(message: any, ...optionalParams: any[]) {
+  error(message: LogValue, ...optionalParams: LogValue[]) {
     console.error(this.formatMessage('error', message, ...optionalParams));
   }
 
-  warn(message: any, ...optionalParams: any[]) {
+  warn(message: LogValue, ...optionalParams: LogValue[]) {
     console.warn(this.formatMessage('warn', message, ...optionalParams));
   }
 
-  debug(message: any, ...optionalParams: any[]) {
+  debug(message: LogValue, ...optionalParams: LogValue[]) {
     console.debug(this.formatMessage('debug', message, ...optionalParams));
   }
 
-  verbose(message: any, ...optionalParams: any[]) {
+  verbose(message: LogValue, ...optionalParams: LogValue[]) {
     console.log(this.formatMessage('verbose', message, ...optionalParams));
   }
 }

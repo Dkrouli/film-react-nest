@@ -3,10 +3,6 @@ name: Build and Push Docker Images
 on:
   push:
     branches:
-      - review-3
-  pull_request:
-    branches:
-      - review-3
       - main
 
 jobs:

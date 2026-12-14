@@ -6,7 +6,7 @@ import { CreateOrderDto } from './dto/order.dto';
 export class OrderController {
   constructor(private readonly orderService: OrderService) {}
 
-  @Post('order')
+  @Post('orders')
   createOrder(@Body() dto: CreateOrderDto) {
     return this.orderService.createOrder(dto);
   }
