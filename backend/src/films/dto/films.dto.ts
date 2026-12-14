@@ -1,7 +1,6 @@
 import { IsArray, IsInt, IsOptional, IsString } from 'class-validator';
 
 export class CreateFilmDto {
-
   @IsInt()
   rating: number;
 
@@ -29,10 +28,10 @@ export class CreateFilmDto {
   @IsString()
   @IsOptional()
   description?: string;
-  
+
   @IsInt()
-  durationMinutes: number; 
-  
+  durationMinutes: number;
+
   @IsString()
-  release_date: string; 
+  release_date: string;
 }

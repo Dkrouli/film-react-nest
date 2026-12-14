@@ -15,7 +15,7 @@ describe('OrderService', () => {
   };
 
   beforeEach(async () => {
-    jest.clearAllMocks(); 
+    jest.clearAllMocks();
     const module = await Test.createTestingModule({
       providers: [
         OrderService,

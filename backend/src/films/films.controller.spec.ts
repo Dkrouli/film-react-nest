@@ -1,4 +1,4 @@
-import { Test} from '@nestjs/testing';
+import { Test } from '@nestjs/testing';
 import { FilmsController } from './films.controller';
 import { FilmsService } from './films.service';
 import { NotFoundException } from '@nestjs/common';
@@ -15,9 +15,7 @@ describe('FilmsController', () => {
   beforeEach(async () => {
     const module = await Test.createTestingModule({
       controllers: [FilmsController],
-      providers: [
-        { provide: FilmsService, useValue: mockService },
-      ],
+      providers: [{ provide: FilmsService, useValue: mockService }],
     }).compile();
 
     controller = module.get(FilmsController);
@@ -40,7 +38,9 @@ describe('FilmsController', () => {
   it('должен выбросить NotFoundException, если film не найден в getSchedule', async () => {
     mockService.findSchedule.mockResolvedValue(null);
 
-    await expect(controller.getSchedule('999')).rejects.toThrow(NotFoundException);
+    await expect(controller.getSchedule('999')).rejects.toThrow(
+      NotFoundException,
+    );
     expect(mockService.findSchedule).toHaveBeenCalledWith('999');
   });
 

@@ -1,5 +1,7 @@
 # FILM!
 
+Проект доступен по адресу http://dkrouli.nomorepartiessite.ru/
+
 ## Установка
 
 ### MongoDB

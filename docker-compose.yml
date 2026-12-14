@@ -1,31 +1,20 @@
 services:
-  webserver:
-    image: nginx:alpine
-    ports:
-      - "80:80"
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf
-      - frontend_volume:/usr/share/nginx/html
-    depends_on:
-      backend:
-        condition: service_healthy
-
   backend:
-    image: ghcr.io/dkrouli/film-react-nest/backend:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     environment:
+      - DATABASE_DRIVER=postgres
       - DATABASE_HOST=postgres
-      - DATABASE_NAME=prac
-      - DATABASE_USER=prac
+      - DATABASE_PORT=5432
+      - DATABASE_USERNAME=prac
       - DATABASE_PASSWORD=password
+      - DATABASE_NAME=prac
       - PORT=3000
+    networks:
+      - films-network  
     depends_on:
-      postgres:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/api/afisha/films"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
+      - postgres
 
   postgres:
     image: postgres:15-alpine
@@ -34,19 +23,33 @@ services:
       POSTGRES_PASSWORD: password
       POSTGRES_DB: prac
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - films-network 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U prac -d prac"]
       interval: 5s
       timeout: 5s
       retries: 5
-      start_period: 60s
+      start_period: 40s
 
-  frontend:
-    image: ghcr.io/dkrouli/film-react-nest/frontend:latest
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "80:80"
     volumes:
-      - frontend_volume:/app/dist
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    networks:
+      - films-network 
+    depends_on:
+      - backend
 
 volumes:
-  frontend_volume:
-  postgres_data:
+  postgres-data:
+  pgadmin-data:
+
+networks:
+  films-network:

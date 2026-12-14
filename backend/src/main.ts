@@ -11,7 +11,7 @@ async function bootstrap() {
   });
   app.setGlobalPrefix('api/afisha');
   app.enableCors();
-  
+
   const loggerType = process.env.LOGGER_TYPE || 'dev';
 
   switch (loggerType) {
@@ -26,6 +26,7 @@ async function bootstrap() {
       break;
   }
 
-  await app.listen(3000);
+  await app.listen(3000, '0.0.0.0');
 }
+
 bootstrap();

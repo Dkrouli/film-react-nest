@@ -24,7 +24,7 @@ export class Schedule {
   @Column()
   seats: number;
 
-  @Column()
+  @Column('double precision', { nullable: false, default: 0 })
   price: number;
 
   @Column('simple-array', { name: 'taken' })

@@ -1,4 +1,4 @@
-import { JsonLogger } from "../json.logger";
+import { JsonLogger } from '../json.logger';
 
 describe('JsonLogger', () => {
   let logger: JsonLogger;
@@ -11,7 +11,7 @@ describe('JsonLogger', () => {
 
   beforeEach(() => {
     logger = new JsonLogger();
-    Object.values(spies).forEach(s => s.mockClear());
+    Object.values(spies).forEach((s) => s.mockClear());
   });
 
   it('error формирует JSON с уровнем error', () => {
