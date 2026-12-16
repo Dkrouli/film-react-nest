@@ -31,6 +31,6 @@ export class Schedule {
   taken: string[] = [];
 
   @ManyToOne(() => Film, { nullable: true })
-  @JoinColumn({ name: 'filmId' })
+  @JoinColumn({ name: 'filmid' })
   film?: Film;
 }

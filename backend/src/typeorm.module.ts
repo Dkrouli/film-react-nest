@@ -1,8 +1,6 @@
 import { Module, Global } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigService } from '@nestjs/config';
-import { Film } from './entity/film';
-import { Schedule } from './entity/schedule.entity';
 
 @Global()
 @Module({
@@ -17,12 +15,11 @@ import { Schedule } from './entity/schedule.entity';
         username: configService.get<string>('DATABASE_USERNAME'),
         password: configService.get<string>('DATABASE_PASSWORD'),
         database: configService.get<string>('DATABASE_NAME'),
-        entities: [Film, Schedule],
+        entities: ['dist/**/*.entity.js', 'dist/**/*.js'],
         synchronize: false,
       }),
       inject: [ConfigService],
     }),
-    TypeOrmModule.forFeature([Film, Schedule]),
   ],
 })
 export class TypeOrmConfigModule {}

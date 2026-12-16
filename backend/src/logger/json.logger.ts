@@ -1,6 +1,6 @@
 import { LoggerService, Injectable } from '@nestjs/common';
 
-type LogMessage = string | number | boolean | object | Error | undefined;
+type LogMessage = string | Error | undefined;
 type LogParams = LogMessage[];
 
 @Injectable()

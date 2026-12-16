@@ -132,10 +132,16 @@ export class FilmAPI extends Api implements IFilmAPI {
    * @param id
    */
   async getFilmSchedule(id: string): Promise<Session[]> {
-    const data = await this._get<ApiListResponse<Session>>(
-      `/films/${id}/schedule`,
-    );
-    return data.items.map((schedule) => {
+    const schedules = await this._get<Session[]>(`/films/${id}/schedule`);
+    if (!Array.isArray(schedules)) {
+      console.error(
+        "Неожиданный формат ответа от API для расписания:",
+        schedules,
+      );
+      return [];
+    }
+
+    return schedules.map((schedule) => {
       const daytime = dayjs(schedule.daytime);
       return {
         ...schedule,
