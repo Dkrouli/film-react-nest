@@ -24,13 +24,13 @@ export class Schedule {
   @Column()
   seats: number;
 
-  @Column()
+  @Column('double precision', { nullable: false, default: 0 })
   price: number;
 
   @Column('simple-array', { name: 'taken' })
   taken: string[] = [];
 
   @ManyToOne(() => Film, { nullable: true })
-  @JoinColumn({ name: 'filmId' })
+  @JoinColumn({ name: 'filmid' })
   film?: Film;
 }

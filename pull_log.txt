@@ -1,0 +1,4 @@
+latest: Pulling from dkrouli/film-react-nest-backend
+Digest: sha256:e13d15cb00cab796ae64175c447173859ad75f99758796db9c31fc47c355c418
+Status: Image is up to date for ghcr.io/dkrouli/film-react-nest-backend:latest
+ghcr.io/dkrouli/film-react-nest-backend:latest
